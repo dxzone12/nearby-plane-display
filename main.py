@@ -19,6 +19,7 @@ standing_data_base_dir: Path
 
 airline_lookup_cache: dict[str, str | None] = {}
 airport_lookup_cache: dict[str, str] = {}
+country_lookup_cache: dict[str, str] = {}
 
 photo_lookup_cache: dict[str, tuple[str | None, str | None, datetime]] = {}
 photo_cache_dir = tempfile.TemporaryDirectory(prefix="nearby-plane-display-")
@@ -94,7 +95,7 @@ def lookup_route_local_db(normalised_callsign: tuple[str, str]) -> str | None:
 
     if route is not None:
         airport_codes = [get_best_airport_code(x) for x in route.split("-")]
-        route = "-".join(airport_codes)
+        route = " - ".join(airport_codes)
 
     return route
 
@@ -113,19 +114,20 @@ def get_best_airport_code(airport_code: str) -> str:
 
     if airport_code in airport_lookup_cache:
         return airport_lookup_cache[airport_code]
-    
+
     best_code = airport_code
     with airport_csv.open() as f:
         for line in f:
             line_parts = line.split(",")
-            if len(line_parts) < 4:
+            if len(line_parts) < 9:
                 continue
             if line_parts[0].strip() == airport_code:
                 iata_code = line_parts[3].strip()
                 if iata_code:
-                    best_code = iata_code
+                    country = get_country_name(line_parts[5].strip())
+                    best_code = f"{iata_code} ({country})"
                 break
-    
+
     airport_lookup_cache[airport_code] = best_code
     return best_code
 
@@ -251,6 +253,23 @@ def get_and_update_plane_details(url: str, frame: PlaneDetailsFrame) -> PlaneDet
         print(f"Error occurred: {e}")
     finally:
         window.after(1000, get_and_update_plane_details, url, frame)
+
+def get_country_name(country_iso2: str) -> str:
+    if country_iso2 in country_lookup_cache:
+        return country_lookup_cache[country_iso2]
+
+    countries_csv = standing_data_base_dir / "countries" / "schema-01" / "countries.csv"
+    country_name = country_iso2
+
+    with countries_csv.open() as f:
+        for line in f:
+            line_parts = line.split(",")
+            if len(line_parts) >= 2 and line_parts[0].strip() == country_iso2:
+                country_name = line_parts[1].strip()
+                break
+
+    country_lookup_cache[country_iso2] = country_name
+    return country_name
 
 def main():
     args = parse_args()
