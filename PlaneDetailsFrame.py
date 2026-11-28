@@ -7,9 +7,11 @@ class PlaneDetailsFrame:
     def __init__(self, title_frame: ttk.Frame, bottom_frame: ttk.Frame, image_frame: ttk.Frame):
         self._title_frame = title_frame
         self._title_frame.columnconfigure(0, weight=1)
-        self._title_frame.columnconfigure(1, weight=1)
-        for i in range(4):
-            self._title_frame.rowconfigure(i, weight=1)
+        for i in range(11):
+            if i in (2, 5, 8):
+                self._title_frame.rowconfigure(i, weight=1)
+            else:
+                self._title_frame.rowconfigure(i, weight=0)
         
         self._bottom_frame = bottom_frame
         self._bottom_frame.columnconfigure(0, weight=1)
@@ -27,19 +29,19 @@ class PlaneDetailsFrame:
         self._resized_image: ImageTk.PhotoImage | None = None
 
         # Initialise title frame
-        ttk.Label(master=self._title_frame, text="Callsign:", anchor=tk.W).grid(row=0, column=0, sticky=tk.NSEW, padx=3)
-        ttk.Label(master=self._title_frame, text="Airline:", anchor=tk.W).grid(row=1, column=0, sticky=tk.NSEW, padx=3)
-        ttk.Label(master=self._title_frame, text="Route:", anchor=tk.W).grid(row=2, column=0, sticky=tk.NSEW, padx=3)
-        ttk.Label(master=self._title_frame, text="Model:", anchor=tk.W).grid(row=3, column=0, sticky=tk.NSEW, padx=3)
+        ttk.Label(master=self._title_frame, text="Callsign", anchor=tk.W).grid(row=0, column=0, sticky=tk.NSEW, padx=(10, 3))
+        ttk.Label(master=self._title_frame, text="Airline", anchor=tk.W).grid(row=3, column=0, sticky=tk.NSEW, padx=(10, 3))
+        ttk.Label(master=self._title_frame, text="Route", anchor=tk.W).grid(row=6, column=0, sticky=tk.NSEW, padx=(10, 3))
+        ttk.Label(master=self._title_frame, text="Model", anchor=tk.W).grid(row=9, column=0, sticky=tk.NSEW, padx=(10, 3))
 
-        self._callsign_label = ttk.Label(master=self._title_frame, text="", anchor=tk.W)
-        self._callsign_label.grid(row=0, column=1, sticky=tk.NSEW, padx=5)
-        self._airline_label = ttk.Label(master=self._title_frame, text="", anchor=tk.W)
-        self._airline_label.grid(row=1, column=1, sticky=tk.NSEW, padx=5)
-        self._route_label = ttk.Label(master=self._title_frame, text="", anchor=tk.W)
-        self._route_label.grid(row=2, column=1, sticky=tk.NSEW, padx=5)
-        self._Model_label = ttk.Label(master=self._title_frame, text="", anchor=tk.W)
-        self._Model_label.grid(row=3, column=1, sticky=tk.NSEW, padx=5)
+        self._callsign_label = ttk.Label(master=self._title_frame, text="", anchor=tk.CENTER)
+        self._callsign_label.grid(row=1, column=0, sticky=tk.NSEW, padx=5)
+        self._airline_label = ttk.Label(master=self._title_frame, text="", anchor=tk.CENTER)
+        self._airline_label.grid(row=4, column=0, sticky=tk.NSEW, padx=5)
+        self._route_label = ttk.Label(master=self._title_frame, text="", anchor=tk.CENTER)
+        self._route_label.grid(row=7, column=0, sticky=tk.NSEW, padx=5)
+        self._Model_label = ttk.Label(master=self._title_frame, text="", anchor=tk.CENTER)
+        self._Model_label.grid(row=10, column=0, sticky=tk.NSEW, padx=5)
 
         # Initialise bottom frame
         ttk.Label(master=self._bottom_frame, text="Altitude:", anchor=tk.W).grid(row=0, column=0, sticky=tk.NSEW)
