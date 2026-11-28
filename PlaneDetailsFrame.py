@@ -44,27 +44,27 @@ class PlaneDetailsFrame:
         self._Model_label.grid(row=10, column=0, sticky=tk.NSEW, padx=5)
 
         # Initialise bottom frame
-        ttk.Label(master=self._bottom_frame, text="Altitude:", anchor=tk.W).grid(row=0, column=0, sticky=tk.NSEW)
-        ttk.Label(master=self._bottom_frame, text="Ground Speed:", anchor=tk.W).grid(row=1, column=0, sticky=tk.NSEW)
-        ttk.Label(master=self._bottom_frame, text="Distance:", anchor=tk.W).grid(row=2, column=0, sticky=tk.NSEW)
+        ttk.Label(master=self._bottom_frame, text="Altitude:", anchor=tk.W).grid(row=0, column=2, sticky=tk.NSEW)
+        ttk.Label(master=self._bottom_frame, text="Ground Speed:", anchor=tk.W).grid(row=1, column=2, sticky=tk.NSEW)
+        ttk.Label(master=self._bottom_frame, text="Distance:", anchor=tk.W).grid(row=2, column=2, sticky=tk.NSEW)
 
-        ttk.Label(master=self._bottom_frame, text="Squawk:", anchor=tk.W).grid(row=0, column=2, sticky=tk.NSEW)
-        ttk.Label(master=self._bottom_frame, text="Registration:", anchor=tk.W).grid(row=1, column=2, sticky=tk.NSEW)
-        ttk.Label(master=self._bottom_frame, text="Last seen:", anchor=tk.W).grid(row=2, column=2, sticky=tk.NSEW)
+        ttk.Label(master=self._bottom_frame, text="Squawk:", anchor=tk.W).grid(row=0, column=0, sticky=tk.NSEW)
+        ttk.Label(master=self._bottom_frame, text="Registration:", anchor=tk.W).grid(row=1, column=0, sticky=tk.NSEW)
+        ttk.Label(master=self._bottom_frame, text="Last seen:", anchor=tk.W).grid(row=2, column=0, sticky=tk.NSEW)
 
         self._alt_label = ttk.Label(master=self._bottom_frame, text="", anchor=tk.W)
-        self._alt_label.grid(row=0, column=1, sticky=tk.NSEW, padx=5)
+        self._alt_label.grid(row=0, column=3, sticky=tk.NSEW, padx=5)
         self._ground_speed_label = ttk.Label(master=self._bottom_frame, text="", anchor=tk.W)
-        self._ground_speed_label.grid(row=1, column=1, sticky=tk.NSEW, padx=5)
+        self._ground_speed_label.grid(row=1, column=3, sticky=tk.NSEW, padx=5)
         self._distance_from_center_label = ttk.Label(master=self._bottom_frame, text="", anchor=tk.W)
-        self._distance_from_center_label.grid(row=2, column=1, sticky=tk.NSEW, padx=5)
+        self._distance_from_center_label.grid(row=2, column=3, sticky=tk.NSEW, padx=5)
 
         self._squawk_label = ttk.Label(master=self._bottom_frame, text="", anchor=tk.W)
-        self._squawk_label.grid(row=0, column=3, sticky=tk.NSEW, padx=5)
+        self._squawk_label.grid(row=0, column=1, sticky=tk.NSEW, padx=5)
         self._rego_label = ttk.Label(master=self._bottom_frame, text="", anchor=tk.W)
-        self._rego_label.grid(row=1, column=3, sticky=tk.NSEW, padx=5)
+        self._rego_label.grid(row=1, column=1, sticky=tk.NSEW, padx=5)
         self._last_seen_label = ttk.Label(master=self._bottom_frame, text="", anchor=tk.W)
-        self._last_seen_label.grid(row=2, column=3, sticky=tk.NSEW, padx=5)
+        self._last_seen_label.grid(row=2, column=1, sticky=tk.NSEW, padx=5)
 
     def empty_details(self):
         self._callsign_label["text"] = "No planes found in the specified area."
